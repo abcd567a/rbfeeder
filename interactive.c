@@ -187,7 +187,7 @@ void interactiveShowData(void) {
             && (Modes.interactive_callsign_filter == NULL || a->callsign_matched
             || regexec(&callsign_filter_regex, a->callsign, 0, NULL, 0) == 0)) {
             char strSquawk[5] = " ";
-            char strFl[7]     = " ";
+            char strFl[16]     = " ";
             char strTt[5]     = " ";
             char strGs[5]     = " ";
             int msgs  = a->messages;
@@ -326,7 +326,7 @@ void interactiveShowData(void) {
                 continue;
 
             char strMode[5] = "  A ";
-            char strFl[7] = " ";
+            char strFl[16] = " ";
             unsigned modeA = indexToModeA(i);
             int modeC = modeAToModeC(modeA);
             if (modeC != INVALID_ALTITUDE) {
