@@ -26,7 +26,7 @@ $ dpkg-buildpackage -b --no-sign
 ```
 
 
-## Building under:<br>Debian (bookworm, trixie, and forky)<br>Ubuntu (jammy, noble, and resolute)
+## Building under:<br>Debian (bookworm, trixie, and forky)<br>Ubuntu (jammy, noble, resolute, and tenacious)
 
 ```bash
 $ sudo apt update 
