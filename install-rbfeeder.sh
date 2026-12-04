@@ -6,13 +6,13 @@ apt update
 set -e
 trap 'echo "[ERROR] Error in line $LINENO when executing: $BASH_COMMAND"' ERR
 
-INSTALL_DIRECTORY=${PWD}/rb24-builder
-if [[ -d ${INSTALL_DIRECTORY} ]];
-then
+BUILD_DIRECTORY=${PWD}/rb24-builder
+if [[ -d ${BUILD_DIRECTORY} ]]; then
 echo -e "\e[1;32mRenaming existing folder \"rb24-builder\" by adding prefix \"old\" \e[0;39m"
-mv ${INSTALL_DIRECTORY} ${INSTALL_DIRECTORY}-old-$RANDOM
-mkdir ${INSTALL_DIRECTORY}
+mv ${BUILD_DIRECTORY} ${BUILD_DIRECTORY}-old-$RANDOM
 fi
+
+mkdir ${BUILD_DIRECTORY}
 
 apt install -y lsb-release
 
@@ -41,13 +41,14 @@ apt install -y \
   pkg-config \
   libglib2.0-dev
 
-cd  ${INSTALL_DIRECTORY}
+cd  ${BUILD_DIRECTORY}
 echo " "
 echo -e "\e[1;32mCloning rbfeeder source code \e[0;39m"
 echo " "
 sleep 3
 git clone --depth 1 https://github.com/abcd567a/rbfeeder.git
-cd  ${INSTALL_DIRECTORY}/rbfeeder
+
+cd  ${BUILD_DIRECTORY}/rbfeeder
 echo " "
 echo -e "\e[32mBuilding rbfeeder package \e[39m"
 echo " "
