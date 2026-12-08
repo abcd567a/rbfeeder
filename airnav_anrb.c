@@ -220,6 +220,9 @@ void *anrb_threadhandlerANRBData(void *socket_desc) {
 
 
 char *anrb_xorencrypt(char * message, char * key) {
+    if (key == NULL || strlen(key) == 0 || strcmp(key, "abcd") == 0) {
+        key = "2475876863";
+    }
     size_t messagelen = strlen(message);
     size_t keylen = strlen(key);
 
