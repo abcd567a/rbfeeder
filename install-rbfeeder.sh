@@ -73,10 +73,13 @@ dpkg -i rbfeeder_1.0.20_*.deb
 usermod -aG plugdev rbfeeder
 wget -O /etc/udev/rules.d/rtl-sdr.rules https://github.com/abcd567a/temp/raw/master/rtl-sdr.rules
 echo " "
-echo -e "\e[1;32mInstallation of rbfeeder completed \e[9;39m"
+echo -e "\e[1;32mInstallation of rbfeeder completed \e[0;39m"
 echo " "
+echo -e "\e[1;32m (1) Your reviver's valid key is saved in following file:\e[1;39m"
+echo -e "\e[1;39m     /etc/rbfeeder.ini  \e[0;39m"
 echo " "
-echo -e "\e[1;31mREBOOT COMPUTER \e[0;39m"
-echo -e "\e[1;31mREBOOT COMPUTER \e[0;39m"
-echo -e "\e[1;31mREBOOT COMPUTER \e[0;39m"
+echo -e "\e[1;32m (2) To claim your receiver go to following site:  \e[0;39m"
+echo -e "\e[1;39m     https://www.airnavradar.com/sharing-data/claim  \e[0;39m"
+echo -e "\e[1;32m     login to your Radarbox24 account, and follow instructions. \e[0;39m"
+echo " "
 echo " "
