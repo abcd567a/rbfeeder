@@ -52,8 +52,7 @@ cd  ${BUILD_DIRECTORY}/rbfeeder
 echo " "
 ARCH=$(dpkg --print-architecture)
 if [[ "${ARCH}" != "armhf" && "${ARCH}" != "arm64" ]]; then
-echo -e "\e[1;32mApplying patch to get a valid key... \e[0;39m"
-sleep 3
+echo -e "\e[1;32mApplying patch... \e[0;39m"
 RAND_HEX=$(hexdump -n 4 -e '1/4 "%08x"' /dev/urandom)
 sed -i 's/ClientType getClientType(void) {/ClientType getClientType(void) { return CLIENT_TYPE__RPI;/' airnav_utils.c
 sed -i "s/static long long unsigned serial = 0;/static long long unsigned serial = 0; return 0x10000000${RAND_HEX}ULL;/" airnav_utils.c

@@ -53,7 +53,7 @@ echo -e "\e[1;32mInstalling build tools & dependencies... \e[0;39m"
 
 apt install -y git build-essential debhelper dh-python python3-dev python3-setuptools
 
-if [[ ${OS_VER} == Trixie || ${OS_VER} == forky || ${OS_VER} == noble || ${OS_VER} == resolute || ${OS_VER} == tenacious ]]; then
+if [[ ${OS_VER} == trixie || ${OS_VER} == forky || ${OS_VER} == noble || ${OS_VER} == resolute || ${OS_VER} == tenacious ]]; then
   apt install -y python3-pyasyncore
 fi
 
