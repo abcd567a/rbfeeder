@@ -26,7 +26,7 @@ echo -e "\e[1;35mDETECTED OS VERSION" ${OS_ID} ${OS_RELEASE} ${OS_VERSION}  "\e[
 echo " "
 echo -e "\e[1;32mInstalling dependencies \e[0;39m"
 echo " "
-sleep 3
+sleep 2
 
 apt install -y \
   git build-essential \
@@ -45,7 +45,7 @@ cd  ${BUILD_DIRECTORY}
 echo " "
 echo -e "\e[1;32mCloning rbfeeder source code \e[0;39m"
 echo " "
-sleep 3
+sleep 2
 git clone --depth 1 https://github.com/abcd567a/rbfeeder.git
 
 cd  ${BUILD_DIRECTORY}/rbfeeder
@@ -62,20 +62,19 @@ fi
 echo " "
 echo -e "\e[1;32mBuilding rbfeeder package \e[0;39m"
 echo " "
-sleep 3
+sleep 2
 dpkg-buildpackage -b
 cd ../
 echo " "
 echo -e "\e[1;32mInstalling rbfeeder package \e[0;39m"
 echo " "
-sleep 3
+sleep 2
 dpkg -i rbfeeder_1.0.20_*.deb
 usermod -aG plugdev rbfeeder
 wget -O /etc/udev/rules.d/rtl-sdr.rules https://github.com/abcd567a/temp/raw/master/rtl-sdr.rules
 echo " "
 echo -e "\e[1;32mInstallation of rbfeeder completed \e[9;39m"
 echo " "
-sleep 3
 echo " "
 echo -e "\e[1;31mREBOOT COMPUTER \e[0;39m"
 echo -e "\e[1;31mREBOOT COMPUTER \e[0;39m"
