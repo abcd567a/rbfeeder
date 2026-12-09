@@ -7,10 +7,13 @@ set -e
 
 OS_VER=`lsb_release -sc`
 
-echo -e "\e[1;32m====================================== \e[0;39m"
-echo -e "\e[1;32mMLAT-CLIENT-BUILDER \e[0;39m"
-echo -e "\e[1;32m====================================== \e[0;39m"
+echo -e "\e[1;32m========================================== \e[0;39m"
+echo -e "\e[1;32mMLAT-CLIENT-BUILDER FOR:\e[0;39m"
+echo -e "\e[1;32mDEBIAN Bullseye, Bookworm, Trixie, Forky  \e[0;39m"
+echo -e "\e[1;32mUBUNTU Jammy, Noble, Resolute, Tenacious \e[0;39m"
+echo -e "\e[1;32m========================================== \e[0;39m"
 echo " "
+sleep 4
 
 if [[ ${OS_VER} == forky || ${OS_VER} == tenacious ]]; then
   echo -e "\e[1;32mCreating user mlatclient to run the service... \e[0;39m"
@@ -45,12 +48,9 @@ chmod 644 ${SERVICE_FILE}
 fi
 
 
-## ==========================================================
-## MLAT-CLIENT TRIXIE - FORKY - NOBLE - RESOLUTE - TENACIOUS
-## ==========================================================
-
+e cho " "
 echo -e "\e[1;32mInstalling build tools & dependencies... \e[0;39m"
-
+sleep 2
 apt install -y git build-essential debhelper dh-python python3-dev python3-setuptools
 
 if [[ ${OS_VER} == trixie || ${OS_VER} == forky || ${OS_VER} == noble || ${OS_VER} == resolute || ${OS_VER} == tenacious ]]; then
@@ -58,11 +58,12 @@ if [[ ${OS_VER} == trixie || ${OS_VER} == forky || ${OS_VER} == noble || ${OS_VE
 fi
 
 echo -e "\e[1;32mBuilding & installing mlat-client... \e[0;39m"
-
+sleep 3
+echo " "
 INSTALL_FOLDER=${PWD}/mlatclient-builder
 echo -e "\e[1;32mCreating folder mlatclient-builder if it does not exist \e[0;39m"
 if [[ -d mlatclient-builder ]]; then
-  echo -e "\e[32mRenaming existing mlatclient-builder folder by adding prefix \"old\" \e[39m"
+  echo -e "\e[1;32mRenaming existing mlatclient-builder folder by adding prefix \"old\" \e[0;39m"
   mv mlatclient-builder mlatclient-builder-old-$RANDOM
 fi
 mkdir ${INSTALL_FOLDER}
@@ -78,5 +79,8 @@ sudo apt-mark hold mlat-client
 
 sudo systemctl restart rbfeeder
 
+echo " "
+echo -e "\e[1;32mInstallation of mlat-client completed ...\e[0;39m"
+echo " "
 ## =====================END SCRIPT =========================
 
