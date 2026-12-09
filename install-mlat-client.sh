@@ -48,7 +48,7 @@ chmod 644 ${SERVICE_FILE}
 fi
 
 
-e cho " "
+echo " "
 echo -e "\e[1;32mInstalling build tools & dependencies... \e[0;39m"
 sleep 2
 apt install -y git build-essential debhelper dh-python python3-dev python3-setuptools
