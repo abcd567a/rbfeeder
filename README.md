@@ -1,4 +1,4 @@
-## RadarBox24 Feeder packages for:</br>- Raspberry Pi OS (arm64 and armhf)</br>- Debian amd64</br>- Ubuntu amd64
+### RadarBox24 Feeder packages for:</br>- Single Board Computers (SBC) - arm64 and armhf </br>- PC & Laptop amd64, x86_64, and i386 
 
 RBFeeder is a ADS-B client software used by [AirNav](https://www.radarbox.com/) 
 to decode Mode S messages and send to our processing servers.
@@ -9,7 +9,7 @@ Oliver Jowett (mutability) [dump1090-mutability](https://github.com/mutability/d
 It is designed to build as a Debian package, but should also be buildable on
 many other Linux or Unix-like systems.
 
-## Building under bullseye
+### (A) Building under bullseye
 ```bash
 $ git clone https://github.com/abcd567a/rbfeeder.git
 $ cd rbfeeder
@@ -18,16 +18,16 @@ $ dpkg-buildpackage -b --no-sign
 ```
 
 
-## Building under:<br/> (1) Debian (bookworm, trixie, and forky)<br/> (2) Ubuntu (jammy, noble, resolute, and tenacious)
+### (B) Building under:<br/> (1) Debian (bookworm, trixie, and forky)<br/> (2) Ubuntu (jammy, noble, resolute, and tenacious)<br/> (3) LinuxMint (20.x, 22.x, LMDE6, and LMDE7)<br/> (4) MX Linux (23.x, and 25.x)
 
-### (A) Automated build-and-install script: 
+### (B.1) Automated build-and-install script: 
 **Copy-paste following command in Terminal / SSH console and press Enter key. The script will build & install rbfeeder.**
 ```
 sudo bash -c "$(wget -O - https://github.com/abcd567a/rbfeeder/raw/master/install-rbfeeder.sh)"
 ```
 
-### (B) Manual Build & Install
-**(B.1) BUILD**
+### (B.2) Manual Build & Install
+ 
 ```bash
 $ sudo apt update 
 $ sudo apt install git build-essential debhelper \
@@ -39,10 +39,6 @@ $ git clone --depth 1 https://github.com/abcd567a/rbfeeder.git
 $ cd rbfeeder
 $ sudo dpkg-buildpackage -b
 $ cd ../
-```
-**(B.2) INSTALL**
-
-```bash
 $ sudo dpkg -i rbfeeder_1.0.20_*.deb
 $ sudo usermod -aG plugdev rbfeeder
 $ sudo wget -O /etc/udev/rules.d/rtl-sdr.rules https://github.com/abcd567a/temp/raw/main/rtl-sdr.rules
