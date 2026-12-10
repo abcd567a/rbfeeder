@@ -72,6 +72,7 @@ sleep 2
 dpkg -i rbfeeder_1.0.20_*.deb
 usermod -aG plugdev rbfeeder
 wget -O /etc/udev/rules.d/rtl-sdr.rules https://github.com/abcd567a/temp/raw/master/rtl-sdr.rules
+systemctl restart rbfeeder
 echo " "
 echo -e "\e[1;32mInstallation of rbfeeder completed \e[0;39m"
 echo " "
