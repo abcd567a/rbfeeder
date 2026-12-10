@@ -1,23 +1,41 @@
 #!/bin/bash
 
 apt update
-apt install lsb-release
+apt install -y lsb-release
 
 set -e
 
-OS_VER=`lsb_release -sc`
+DISTRO=$(lsb_release -si)
+OS_VER=$(lsb_release -sc)
 
-echo -e "\e[1;32m========================================== \e[0;39m"
+# Handle Linux Mint (Ubuntu-based & LMDE 6/7)
+if [[ "$DISTRO" == "Linuxmint" ]]; then
+  . /etc/os-release
+  OS_VER="${UBUNTU_CODENAME:-$DEBIAN_CODENAME}"
+fi
+
+# Handle MX Linux (23.x = bookworm, 25.x = trixie)
+if [[ "$DISTRO" == "MX" ]]; then
+  MX_VER=$(lsb_release -sr)
+  case "${MX_VER%%.*}" in
+    23) OS_VER="bookworm" ;;
+    25) OS_VER="trixie" ;;
+  esac
+fi
+
+echo -e "\e[1;32m============================================= \e[0;39m"
 echo -e "\e[1;32mMLAT-CLIENT-BUILDER FOR:\e[0;39m"
-echo -e "\e[1;32mDEBIAN Bullseye, Bookworm, Trixie, Forky  \e[0;39m"
-echo -e "\e[1;32mUBUNTU Jammy, Noble, Resolute, Tenacious \e[0;39m"
-echo -e "\e[1;32m========================================== \e[0;39m"
+echo -e "\e[1;32mDEBIAN Bullseye, Bookworm, Trixie, Forky     \e[0;39m"
+echo -e "\e[1;32mUBUNTU Jammy, Noble, Resolute, Tenacious    \e[0;39m"
+echo -e "\e[1;32mLINUX MINT 21.x, 22.x & LMDE 6, 7           \e[0;39m"
+echo -e "\e[1;32mMX LINUX 23.x, 25.x                         \e[0;39m"
+echo -e "\e[1;32m============================================= \e[0;39m"
 echo " "
 sleep 4
 
 if [[ ${OS_VER} == forky || ${OS_VER} == tenacious ]]; then
   echo -e "\e[1;32mCreating user mlatclient to run the service... \e[0;39m"
-  useradd --system mlatclient | true
+  useradd --system mlatclient || true
 
   echo -e "\e[1;32mCreating Service file mlat-client.service \e[0;39m"
   SERVICE_FILE=/etc/systemd/system/mlat-client.service
@@ -77,7 +95,12 @@ cd ../
 sudo dpkg -i mlat-client_*_*.deb
 sudo apt-mark hold mlat-client
 
-sudo systemctl restart rbfeeder
+# Restart rbfeeder (supports both systemd and MX Linux sysvinit)
+if [[ -d /run/systemd/system ]]; then
+  sudo systemctl restart rbfeeder || true
+else
+  sudo service rbfeeder restart || true
+fi
 
 echo " "
 echo -e "\e[1;32mInstallation of mlat-client completed ...\e[0;39m"
