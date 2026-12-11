@@ -35,7 +35,7 @@ echo -e "\e[1;35mMX-LINUX:" "\e[1;32m23.x, 25.x \e[0;39m"
 echo -e "\e[1;34m============================================= \e[0;39m"
 echo " "
 echo " "
-echo -e "\e[1;32mDETECTED OS VERSION \e[1;35m ${DISTRO} ${OS_REL} ${OS_VER} \e[0;39m"
+echo -e "\e[1;32mDETECTED OS VERSION \e[1;35m ${DISTRO} ${OS_REL} $(lsb_release -sc) \e[0;39m"
 echo " "
 sleep 10
 
