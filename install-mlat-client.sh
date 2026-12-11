@@ -23,13 +23,16 @@ if [[ "$DISTRO" == "MX" ]]; then
   esac
 fi
 
-echo -e "\e[1;32m============================================= \e[0;39m"
-echo -e "\e[1;32mMLAT-CLIENT-BUILDER FOR:\e[0;39m"
-echo -e "\e[1;32mDEBIAN Bullseye, Bookworm, Trixie, Forky     \e[0;39m"
-echo -e "\e[1;32mUBUNTU Jammy, Noble, Resolute, Tenacious    \e[0;39m"
-echo -e "\e[1;32mLINUX MINT 21.x, 22.x & LMDE 6, 7           \e[0;39m"
-echo -e "\e[1;32mMX LINUX 23.x, 25.x                         \e[0;39m"
-echo -e "\e[1;32m============================================= \e[0;39m"
+echo " "
+echo " "
+echo -e "\e[1;34m============================================= \e[0;39m"
+echo -e "\e[1;35mMLAT-CLIENT BUILDER FOR:\e[0;39m"
+echo -e "\e[1;35mDEBIAN:" "\e[1;32mBullseye, Bookworm, Trixie, Forky \e[0;39m"
+echo -e "\e[1;35mUBUNTU:" "\e[1;32mJammy, Noble, Resolute, Tenacious \e[0;39m"
+echo -e "\e[1;35mLINUX-MINT:" "\e[1;32m21.x, 22.x & LMDE 6, 7 \e[0;39m"
+echo -e "\e[1;35mMX-LINUX:" "\e[1;32m23.x, 25.x \e[0;39m"
+echo -e "\e[1;34m============================================= \e[0;39m"
+echo " "
 echo " "
 sleep 10
 
