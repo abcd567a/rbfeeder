@@ -31,7 +31,7 @@ echo -e "\e[1;32mLINUX MINT 21.x, 22.x & LMDE 6, 7           \e[0;39m"
 echo -e "\e[1;32mMX LINUX 23.x, 25.x                         \e[0;39m"
 echo -e "\e[1;32m============================================= \e[0;39m"
 echo " "
-sleep 4
+sleep 10
 
 if [[ ${OS_VER} == forky || ${OS_VER} == tenacious ]]; then
   echo -e "\e[1;32mCreating user mlatclient to run the service... \e[0;39m"
