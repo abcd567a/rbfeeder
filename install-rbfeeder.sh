@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 echo -e "\e[32mUpdating\e[39m"
 apt update
@@ -24,9 +24,10 @@ OS_VERSION=`lsb_release -sc`
 echo " "
 echo -e "\e[1;35mDETECTED OS VERSION" ${OS_ID} ${OS_RELEASE} ${OS_VERSION}  "\e[0;39m"
 echo " "
+sleep 2
 echo -e "\e[1;32mInstalling dependencies \e[0;39m"
 echo " "
-sleep 2
+sleep 3
 
 apt install -y \
   git build-essential \
@@ -72,15 +73,75 @@ sleep 2
 dpkg -i rbfeeder_1.0.20_*.deb
 usermod -aG plugdev rbfeeder
 wget -O /etc/udev/rules.d/rtl-sdr.rules https://github.com/abcd567a/temp/raw/master/rtl-sdr.rules
-systemctl restart rbfeeder
+
+if [[ -d /run/systemd/system ]]; then
+  systemctl restart rbfeeder
+else
+  echo -e "\e[1;32mCreating SysVinit Service file \"/etc/init.d/rbfeeder\"... \e[0;39m"
+  SERVICE_FILE=/etc/init.d/rbfeeder
+  cat <<'EOM' >${SERVICE_FILE}
+#!/bin/bash
+### BEGIN INIT INFO
+# Provides:          rbfeeder
+# Required-Start:    $network $remote_fs $syslog
+# Required-Stop:     $network $remote_fs $syslog
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: AirNav RadarBox Feeder
+### END INIT INFO
+
+DAEMON=/usr/bin/rbfeeder
+NAME=rbfeeder
+PIDFILE=/var/run/$NAME.pid
+
+test -x $DAEMON || exit 0
+
+case "$1" in
+  start)
+    echo "Starting $NAME..."
+    start-stop-daemon --start --quiet --background --make-pidfile --pidfile $PIDFILE --exec $DAEMON
+    ;;
+  stop)
+    echo "Stopping $NAME..."
+    start-stop-daemon --stop --quiet --pidfile $PIDFILE --retry 5
+    rm -f $PIDFILE
+    ;;
+  restart)
+    $0 stop
+    sleep 1
+    $0 start
+    ;;
+  status)
+    if [ -f $PIDFILE ] && kill -0 $(cat $PIDFILE) 2>/dev/null; then
+      echo "$NAME is running."
+      exit 0
+    else
+      echo "$NAME is not running."
+      exit 1
+    fi
+    ;;
+  *)
+    echo "Usage: /etc/init.d/$NAME {start|stop|restart|status}"
+    exit 1
+    ;;
+esac
+
+exit 0
+EOM
+
+  chmod 755 ${SERVICE_FILE}
+  update-rc.d rbfeeder defaults
+  service rbfeeder restart
+fi
+
 echo " "
 echo -e "\e[1;32mInstallation of rbfeeder completed \e[0;39m"
 echo " "
 echo -e "\e[1;32m (1) Your reviver's valid key is saved in following file:\e[1;39m"
-echo -e "\e[1;39m     /etc/rbfeeder.ini  \e[0;39m"
+echo -e "\e[1;39m        /etc/rbfeeder.ini  \e[0;39m"
 echo " "
 echo -e "\e[1;32m (2) To claim your receiver go to following site:  \e[0;39m"
-echo -e "\e[1;39m     https://www.airnavradar.com/sharing-data/claim  \e[0;39m"
+echo -e "\e[1;39m        https://www.airnavradar.com/sharing-data/claim  \e[0;39m"
 echo -e "\e[1;32m     login to your Radarbox24 account, and follow instructions. \e[0;39m"
 echo " "
 echo " "
