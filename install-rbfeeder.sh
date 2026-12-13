@@ -1,7 +1,9 @@
 #!/bin/bash
 
-echo -e "\e[32mUpdating\e[39m"
-apt update
+echo " "
+echo -e "\e[1;32mUpdating ... \e[0;39m"
+echo " "
+sleep 3
 
 set -e
 trap 'echo "[ERROR] Error in line $LINENO when executing: $BASH_COMMAND"' ERR
