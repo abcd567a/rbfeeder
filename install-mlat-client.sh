@@ -1,5 +1,9 @@
 #!/bin/bash
 
+echo " "
+echo -e "\e[1;32mUpdating ... \e[0;39m"
+echo " "
+sleep 3
 apt update
 apt install -y lsb-release
 
@@ -9,19 +13,10 @@ DISTRO=$(lsb_release -si)
 OS_REL=$(lsb_release -sr)
 OS_VER=$(lsb_release -sc)
 
-# Handle Linux Mint (Ubuntu-based & LMDE 6/7)
+# Handle Linux Mint (Ubuntu-based & Debian based LMDE 6/7)
 if [[ "$DISTRO" == "Linuxmint" ]]; then
   . /etc/os-release
   OS_VER="${UBUNTU_CODENAME:-$DEBIAN_CODENAME}"
-fi
-
-# Handle MX Linux (23.x = bookworm, 25.x = trixie)
-if [[ "$DISTRO" == "MX" ]]; then
-  MX_VER=$(lsb_release -sr)
-  case "${MX_VER%%.*}" in
-    23) OS_VER="bookworm" ;;
-    25) OS_VER="trixie" ;;
-  esac
 fi
 
 echo " "
