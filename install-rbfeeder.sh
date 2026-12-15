@@ -8,13 +8,16 @@ sleep 3
 set -e
 trap 'echo "[ERROR] Error in line $LINENO when executing: $BASH_COMMAND"' ERR
 
-BUILD_DIRECTORY=${PWD}/rb24-builder
-if [[ -d ${BUILD_DIRECTORY} ]]; then
-echo -e "\e[1;32mRenaming existing folder \"rb24-builder\" by adding prefix \"old\" \e[0;39m"
-mv ${BUILD_DIRECTORY} ${BUILD_DIRECTORY}-old-$RANDOM
+INSTALL_DIRECTORY="/usr/local/adsb"
+mkdir -p "${INSTALL_DIRECTORY}"
+
+BUILD_DIRECTORY="${INSTALL_DIRECTORY}/rb24-builder"
+if [[ -d "${BUILD_DIRECTORY}" ]]; then
+  echo -e "\e[1;32mRenaming existing folder \"rb24-builder\" by adding prefix \"old\" \e[0;39m"
+  mv "${BUILD_DIRECTORY}" "${BUILD_DIRECTORY}-old-$RANDOM"
 fi
 
-mkdir ${BUILD_DIRECTORY}
+mkdir -p "${BUILD_DIRECTORY}"
 
 apt install -y lsb-release
 
@@ -146,4 +149,8 @@ echo -e "\e[1;32m (2) To claim your receiver go to following site:  \e[0;39m"
 echo -e "\e[1;39m        https://www.airnavradar.com/sharing-data/claim  \e[0;39m"
 echo -e "\e[1;32m     login to your Radarbox24 account, and follow instructions. \e[0;39m"
 echo " "
-echo " "
+echo -e "\e[1;32mSource code and compiled .deb package are saved in:\e[0;39m"
+echo -e "\e[1;33m    ${INSTALL_FOLDER} \e[0;39m"
+echo ""
+echo ""
+
