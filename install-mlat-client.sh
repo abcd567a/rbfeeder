@@ -79,14 +79,17 @@ fi
 echo -e "\e[1;32mBuilding & installing mlat-client... \e[0;39m"
 sleep 3
 echo " "
-INSTALL_FOLDER=${PWD}/mlatclient-builder
-echo -e "\e[1;32mCreating folder mlatclient-builder if it does not exist \e[0;39m"
-if [[ -d mlatclient-builder ]]; then
-  echo -e "\e[1;32mRenaming existing mlatclient-builder folder by adding prefix \"old\" \e[0;39m"
-  mv mlatclient-builder mlatclient-builder-old-$RANDOM
-fi
-mkdir ${INSTALL_FOLDER}
+INSTALL_DIRECTORY="/usr/local/adsb"
+mkdir -p "${INSTALL_DIRECTORY}"
+cd "${INSTALL_DIRECTORY}"
 
+INSTALL_FOLDER="${INSTALL_DIRECTORY}/mlatclient-builder"
+echo -e "\e[1;32mCreating folder mlatclient-builder if it does not exist \e[0;39m"
+if [[ -d "${INSTALL_FOLDER}" ]]; then
+  echo -e "\e[1;32mRenaming existing mlatclient-builder folder by adding prefix \"old\" \e[0;39m"
+  mv "${INSTALL_FOLDER}" "${INSTALL_FOLDER}-old-$RANDOM"
+fi
+mkdir -p "${INSTALL_FOLDER}"
 cd ${INSTALL_FOLDER}
 git clone --depth 1 https://github.com/mutability/mlat-client
 cd ${INSTALL_FOLDER}/mlat-client
@@ -106,5 +109,9 @@ fi
 echo " "
 echo -e "\e[1;32mInstallation of mlat-client completed ...\e[0;39m"
 echo " "
+echo -e "\e[1;32mSource code and compiled .deb package are saved in:\e[0;39m"
+echo -e "\e[1;33m    ${INSTALL_FOLDER} \e[0;39m"
+echo ""
+
 ## =====================END SCRIPT =========================
 
