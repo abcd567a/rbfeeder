@@ -150,7 +150,7 @@ echo -e "\e[1;39m        https://www.airnavradar.com/sharing-data/claim  \e[0;39
 echo -e "\e[1;32m     login to your Radarbox24 account, and follow instructions. \e[0;39m"
 echo " "
 echo -e "\e[1;32mSource code and compiled .deb package are saved in:\e[0;39m"
-echo -e "\e[1;33m    ${INSTALL_FOLDER} \e[0;39m"
+echo -e "\e[1;33m    ${BUILD_DIRECTORY} \e[0;39m"
 echo ""
 echo ""
 
