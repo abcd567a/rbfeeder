@@ -20,19 +20,9 @@ if [[ "$DISTRO" == "Linuxmint" ]]; then
 fi
 
 echo " "
+echo -e "\e[1;36mDetected OS Version ${DISTRO} ${OS_REL} $(lsb_release -sc) \e[0;39m"
 echo " "
-echo -e "\e[1;34m============================================= \e[0;39m"
-echo -e "\e[1;35mMLAT-CLIENT BUILDER FOR:\e[0;39m"
-echo -e "\e[1;35mDEBIAN:" "\e[1;32mBullseye, Bookworm, Trixie, Forky \e[0;39m"
-echo -e "\e[1;35mUBUNTU:" "\e[1;32mJammy, Noble, Resolute, Tenacious \e[0;39m"
-echo -e "\e[1;35mLINUX-MINT:" "\e[1;32m21.x, 22.x & LMDE 6, 7 \e[0;39m"
-echo -e "\e[1;35mMX-LINUX:" "\e[1;32m23.x, 25.x \e[0;39m"
-echo -e "\e[1;34m============================================= \e[0;39m"
-echo " "
-echo " "
-echo -e "\e[1;32mDETECTED OS VERSION \e[1;35m ${DISTRO} ${OS_REL} $(lsb_release -sc) \e[0;39m"
-echo " "
-sleep 10
+sleep 4
 
 if [[ ${OS_VER} == forky || ${OS_VER} == tenacious ]]; then
   echo -e "\e[1;32mCreating user mlatclient to run the service... \e[0;39m"
