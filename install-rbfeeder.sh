@@ -15,7 +15,7 @@ OS_RELEASE=`lsb_release -sr`
 OS_VERSION=`lsb_release -sc`
 
 echo " "
-echo -e "\e[1;36mDETECTED OS VERSION" ${OS_ID} ${OS_RELEASE} ${OS_VERSION}  "\e[0;39m"
+echo -e "\e[1;95mDETECTED OS VERSION: \e[1;92m${OS_ID} ${OS_RELEASE} ${OS_VERSION} \e[0;39m"
 echo " "
 sleep 5
 
