@@ -9,6 +9,16 @@ apt install -y lsb-release
 set -e
 trap 'echo "[ERROR] Error in line $LINENO when executing: $BASH_COMMAND"' ERR
 
+## Detect OS
+OS_ID=`lsb_release -si`
+OS_RELEASE=`lsb_release -sr`
+OS_VERSION=`lsb_release -sc`
+
+echo " "
+echo -e "\e[1;36mDETECTED OS VERSION" ${OS_ID} ${OS_RELEASE} ${OS_VERSION}  "\e[0;39m"
+echo " "
+sleep 5
+
 INSTALL_DIRECTORY="/usr/local/adsb"
 mkdir -p "${INSTALL_DIRECTORY}"
 
@@ -20,15 +30,6 @@ fi
 
 mkdir -p "${BUILD_DIRECTORY}"
 
-## Detect OS
-OS_ID=`lsb_release -si`
-OS_RELEASE=`lsb_release -sr`
-OS_VERSION=`lsb_release -sc`
-
-echo " "
-echo -e "\e[1;36mDETECTED OS VERSION" ${OS_ID} ${OS_RELEASE} ${OS_VERSION}  "\e[0;39m"
-echo " "
-sleep 3
 echo -e "\e[1;32mInstalling dependencies \e[0;39m"
 echo " "
 sleep 3
