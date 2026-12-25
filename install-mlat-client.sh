@@ -20,7 +20,7 @@ if [[ "$DISTRO" == "Linuxmint" ]]; then
 fi
 
 echo " "
-echo -e "\e[1;36mDetected OS Version ${DISTRO} ${OS_REL} $(lsb_release -sc) \e[0;39m"
+echo -e "\e[1;95mDetected OS Version: \e[1;92m${DISTRO} ${OS_REL} $(lsb_release -sc)\e[0;39m"
 echo " "
 sleep 4
 
