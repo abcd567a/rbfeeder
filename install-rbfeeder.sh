@@ -4,7 +4,8 @@ echo " "
 echo -e "\e[1;32mUpdating ... \e[0;39m"
 echo " "
 sleep 3
-
+apt update
+apt install -y lsb-release
 set -e
 trap 'echo "[ERROR] Error in line $LINENO when executing: $BASH_COMMAND"' ERR
 
@@ -19,17 +20,15 @@ fi
 
 mkdir -p "${BUILD_DIRECTORY}"
 
-apt install -y lsb-release
-
 ## Detect OS
 OS_ID=`lsb_release -si`
 OS_RELEASE=`lsb_release -sr`
 OS_VERSION=`lsb_release -sc`
 
 echo " "
-echo -e "\e[1;35mDETECTED OS VERSION" ${OS_ID} ${OS_RELEASE} ${OS_VERSION}  "\e[0;39m"
+echo -e "\e[1;36mDETECTED OS VERSION" ${OS_ID} ${OS_RELEASE} ${OS_VERSION}  "\e[0;39m"
 echo " "
-sleep 2
+sleep 3
 echo -e "\e[1;32mInstalling dependencies \e[0;39m"
 echo " "
 sleep 3
@@ -142,7 +141,7 @@ fi
 echo " "
 echo -e "\e[1;32mInstallation of rbfeeder completed \e[0;39m"
 echo " "
-echo -e "\e[1;32m (1) Your reviver's valid key is saved in following file:\e[1;39m"
+echo -e "\e[1;32m (1) Your receiver's valid key is saved in following file:\e[1;39m"
 echo -e "\e[1;39m        /etc/rbfeeder.ini  \e[0;39m"
 echo " "
 echo -e "\e[1;32m (2) To claim your receiver go to following site:  \e[0;39m"
